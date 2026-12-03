@@ -1,9 +1,9 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-photo-viewer — Image viewer with fullscreen & EXIF.
 //!
 //! Provides image format detection, EXIF metadata parsing (orientation, camera,
 //! GPS), zoom/rotation transforms, slideshow mode, and thumbnail generation.
-//! Inspired by Omarchy's minimal, keyboard-driven media workflow.
+//! SigmaOS-native component's minimal, keyboard-driven media workflow.
 //!
 //! Principles: fail-fast validation, deterministic transforms, zero `unsafe`.
 
