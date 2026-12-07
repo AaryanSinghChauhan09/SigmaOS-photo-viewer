@@ -228,7 +228,7 @@ impl ViewTransform {
         }
         let scale_w = vp_w as f64 / img_w as f64;
         let scale_h = vp_h as f64 / img_h as f64;
-        self.zoom = scale_w.min(scale_h).min(20.0).max(0.1);
+        self.zoom = scale_w.min(scale_h).clamp(0.1, 20.0);
     }
 }
 
@@ -273,7 +273,8 @@ impl Slideshow {
         self.images.is_empty()
     }
 
-    pub fn next(&mut self) -> Option<&Path> {
+    /// Advance to the next image, wrapping when looping is enabled.
+    pub fn next_image(&mut self) -> Option<&Path> {
         if self.current + 1 < self.images.len() {
             self.current += 1;
             Some(&self.images[self.current])
@@ -405,12 +406,12 @@ mod tests {
         ];
         let mut ss = Slideshow::new(images, 5).unwrap();
         assert_eq!(ss.current_index(), 0);
-        ss.next();
+        ss.next_image();
         assert_eq!(ss.current_index(), 1);
-        ss.next();
+        ss.next_image();
         assert_eq!(ss.current_index(), 2);
         // Loop back to start
-        ss.next();
+        ss.next_image();
         assert_eq!(ss.current_index(), 0);
     }
 
