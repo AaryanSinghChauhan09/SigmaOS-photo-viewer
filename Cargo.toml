@@ -1,10 +1,10 @@
 [package]
-name = "sigmaos-media-component"
+name = "sigmaos-photo-viewer"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
 license = "GPL-3.0-or-later"
-description = "SigmaOS media component with sophisticated implementation"
+description = "Image viewer with fullscreen & EXIF"
 
 [dependencies]
 anyhow = "1.0"
