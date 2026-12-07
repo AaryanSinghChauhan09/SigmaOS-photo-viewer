@@ -32,7 +32,9 @@ impl fmt::Display for ViewerError {
             Self::InvalidZoom(msg) => write!(f, "invalid zoom: {msg}"),
             Self::InvalidRotation(d) => write!(f, "rotation must be multiple of 90°, got {d}°"),
             Self::EmptySlideshow => write!(f, "slideshow requires at least one image"),
-            Self::IndexOutOfBounds { index, len } => write!(f, "index {index} out of bounds (len {len})"),
+            Self::IndexOutOfBounds { index, len } => {
+                write!(f, "index {index} out of bounds (len {len})")
+            }
         }
     }
 }
@@ -115,7 +117,12 @@ pub struct ExifData {
 
 impl ExifData {
     pub fn new(width: u32, height: u32) -> Self {
-        Self { width, height, orientation: 1, ..Default::default() }
+        Self {
+            width,
+            height,
+            orientation: 1,
+            ..Default::default()
+        }
     }
 
     /// Whether the image needs rotation based on EXIF orientation tag.
@@ -169,7 +176,11 @@ pub struct ViewTransform {
 
 impl Default for ViewTransform {
     fn default() -> Self {
-        Self { zoom: 1.0, rotation: 0, flip_h: false }
+        Self {
+            zoom: 1.0,
+            rotation: 0,
+            flip_h: false,
+        }
     }
 }
 
@@ -177,7 +188,9 @@ impl ViewTransform {
     /// Set zoom level (0.1..=20.0).
     pub fn set_zoom(&mut self, level: f64) -> Result<(), ViewerError> {
         if !(0.1..=20.0).contains(&level) {
-            return Err(ViewerError::InvalidZoom(format!("{level} not in 0.1..=20.0")));
+            return Err(ViewerError::InvalidZoom(format!(
+                "{level} not in 0.1..=20.0"
+            )));
         }
         self.zoom = level;
         Ok(())
@@ -210,7 +223,9 @@ impl ViewTransform {
 
     /// Fit image to viewport dimensions.
     pub fn fit_to_viewport(&mut self, img_w: u32, img_h: u32, vp_w: u32, vp_h: u32) {
-        if img_w == 0 || img_h == 0 { return; }
+        if img_w == 0 || img_h == 0 {
+            return;
+        }
         let scale_w = vp_w as f64 / img_w as f64;
         let scale_h = vp_h as f64 / img_h as f64;
         self.zoom = scale_w.min(scale_h).min(20.0).max(0.1);
@@ -234,7 +249,12 @@ impl Slideshow {
         if images.is_empty() {
             return Err(ViewerError::EmptySlideshow);
         }
-        Ok(Self { images, current: 0, interval_secs, loop_enabled: true })
+        Ok(Self {
+            images,
+            current: 0,
+            interval_secs,
+            loop_enabled: true,
+        })
     }
 
     pub fn current_path(&self) -> &Path {
@@ -279,7 +299,10 @@ impl Slideshow {
 
     pub fn go_to(&mut self, index: usize) -> Result<&Path, ViewerError> {
         if index >= self.images.len() {
-            return Err(ViewerError::IndexOutOfBounds { index, len: self.images.len() });
+            return Err(ViewerError::IndexOutOfBounds {
+                index,
+                len: self.images.len(),
+            });
         }
         self.current = index;
         Ok(&self.images[self.current])
@@ -294,9 +317,18 @@ mod tests {
 
     #[test]
     fn test_format_detection() {
-        assert_eq!(ImageFormat::from_extension("photo.jpg").unwrap(), ImageFormat::Jpeg);
-        assert_eq!(ImageFormat::from_extension("image.PNG").unwrap(), ImageFormat::Png);
-        assert_eq!(ImageFormat::from_extension("anim.webp").unwrap(), ImageFormat::WebP);
+        assert_eq!(
+            ImageFormat::from_extension("photo.jpg").unwrap(),
+            ImageFormat::Jpeg
+        );
+        assert_eq!(
+            ImageFormat::from_extension("image.PNG").unwrap(),
+            ImageFormat::Png
+        );
+        assert_eq!(
+            ImageFormat::from_extension("anim.webp").unwrap(),
+            ImageFormat::WebP
+        );
     }
 
     #[test]
@@ -398,7 +430,11 @@ mod tests {
 
     #[test]
     fn test_slideshow_go_to() {
-        let images = vec![PathBuf::from("/a.jpg"), PathBuf::from("/b.png"), PathBuf::from("/c.gif")];
+        let images = vec![
+            PathBuf::from("/a.jpg"),
+            PathBuf::from("/b.png"),
+            PathBuf::from("/c.gif"),
+        ];
         let mut ss = Slideshow::new(images, 3).unwrap();
         ss.go_to(2).unwrap();
         assert_eq!(ss.current_index(), 2);
