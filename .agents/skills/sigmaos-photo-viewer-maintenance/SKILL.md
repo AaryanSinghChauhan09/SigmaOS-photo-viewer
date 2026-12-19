@@ -1,6 +1,6 @@
 ---
 name: sigmaos-photo-viewer-maintenance
-description: Maintain SigmaOS-photo-viewer (system): Image viewer with fullscreen & EXIF
+description: "Maintain SigmaOS-photo-viewer (system): Image viewer with fullscreen & EXIF"
 ---
 
 # SigmaOS-photo-viewer Maintenance & Parity Skill
